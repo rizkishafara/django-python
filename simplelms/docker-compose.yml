@@ -1,0 +1,16 @@
+version: "3.9"
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DJANGO_SETTINGS_MODULE=simplelms.settings
+    # For dev you can uncomment volumes to live-reload code
+    # volumes:
+    #   - ./:/app
+    #   - db-data:/app/db.sqlite3
+    restart: unless-stopped
+# Named volume if you want to persist the sqlite file specifically
+# volumes:
+#   db-data:
