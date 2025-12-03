@@ -14,10 +14,23 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+
 from django.contrib import admin
 from django.urls import path, include
+from django.conf import settings
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('', include('courses.urls')),
+    path("admin/", admin.site.urls),
+    path("", include("courses.urls")),
 ]
+
+if settings.DEBUG:
+    try:
+        import debug_toolbar  # type: ignore
+
+        urlpatterns += [
+            path("__debug__/", include(debug_toolbar.urls)),
+        ]
+    except Exception:
+        # If debug toolbar isn't installed, ignore silently in DEBUG
+        pass
