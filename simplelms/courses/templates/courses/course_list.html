@@ -1,6 +1,10 @@
 {% extends 'courses/base.html' %}
+{% load cache %}
 {% block content %}
 <h2 class="mb-3">Daftar Mata Kuliah</h2>
+
+<!-- cache block for course list -->
+{% cache 600 course_list %}
 <div class="row">
     {% for course in courses %}
     <div class="col-md-4">
@@ -18,4 +22,5 @@
     <p class="text-muted">Belum ada mata kuliah.</p>
     {% endfor %}
 </div>
+{% endcache %}
 {% endblock %}

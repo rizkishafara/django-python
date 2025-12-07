@@ -7,6 +7,13 @@ class Course(models.Model):
     instructor = models.ForeignKey(User, on_delete=models.SET_NULL,null=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
+    class Meta:
+        indexes = [
+            models.Index(fields=['title']),
+            models.Index(fields=['instructor']),
+        ]
+        ordering = ['-created_at']
+
     def __str__(self):
         return self.title
 

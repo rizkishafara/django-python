@@ -1,0 +1,21 @@
+{% extends 'courses/base.html' %}
+{% block content %}
+<h2 class="mb-3">Popular Courses</h2>
+<div class="row">
+    {% for course in courses %}
+    <div class="col-md-4">
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ course.title }}</h5>
+                <p>Oleh: {{ course.instructor.username }}</p>
+                <a class="btn btn-primary" href="{% url 'course_detail' course.pk %}">
+                    Detail
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">Belum ada mata kuliah populer.</p>
+    {% endfor %}
+</div>
+{% endblock %}
